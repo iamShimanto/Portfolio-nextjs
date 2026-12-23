@@ -33,8 +33,10 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 64vw;
-    height: 40vh;
+    width: min(64vw, 1100px);
+    /* Height follows width (not vh): on portrait phones 40vh made
+       the glow a tall oval instead of a wide halo around the eyes. */
+    aspect-ratio: 2.8 / 1;
     transform: translate(-50%, -50%);
     opacity: 0;
     pointer-events: none;
@@ -118,6 +120,23 @@
      open together, hold, then Welcome. */
   .fallback .welcome { opacity: 1; filter: none; transform: translate(-50%, -50%) scale(1); }
 
+
+  /* ---------- Mobile: bigger eyes, wide short glow ---------- */
+  @media (max-width: 640px) {
+    .eyes { gap: 4vw; }
+    .eye { width: 38vw; min-width: 0; }
+    .glow { width: 100vw; aspect-ratio: 2.4 / 1; }
+    .glow-orange {
+      background:
+        radial-gradient(ellipse 32% 50% at 29% 50%,
+          rgba(255, 90, 26, 0.52) 0%, rgba(230, 38, 16, 0.22) 55%, rgba(220, 38, 38, 0) 78%);
+    }
+    .glow-purple {
+      background:
+        radial-gradient(ellipse 32% 50% at 71% 50%,
+          rgba(167, 139, 250, 0.40) 0%, rgba(124, 58, 237, 0.16) 55%, rgba(124, 58, 237, 0) 78%);
+    }
+  }
 </style>
 </head>
 <body>
