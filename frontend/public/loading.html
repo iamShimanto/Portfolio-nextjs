@@ -113,33 +113,10 @@
     will-change: opacity, transform, filter;
   }
 
-  /* ---------- Replay ---------- */
-  .replay {
-    position: fixed;
-    left: 50%;
-    bottom: 34px;
-    transform: translateX(-50%);
-    padding: 10px 26px;
-    border-radius: 999px;
-    border: 1px solid rgba(196, 181, 253, 0.45);
-    background: rgba(20, 16, 32, 0.72);
-    color: #e9e4ff;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transition: background 0.25s ease, border-color 0.25s ease;
-  }
-  .replay:hover { background: rgba(46, 34, 80, 0.85); border-color: rgba(196, 181, 253, 0.9); }
-  .replay:focus-visible { outline: 2px solid #a78bfa; outline-offset: 3px; }
 
   /* GSAP timeline: Obito eyes (left Sharingan, right Rinnegan)
      open together, hold, then Welcome. */
   .fallback .welcome { opacity: 1; filter: none; transform: translate(-50%, -50%) scale(1); }
-  .fallback .replay { opacity: 1; pointer-events: auto; }
 
 </style>
 </head>
@@ -150,7 +127,6 @@
     <div class="eyes" id="eyes" aria-hidden="true"></div>
     <h1 class="welcome">Welcome</h1>
   </main>
-  <button class="replay" id="replay" type="button">REPLAY</button>
 
   <!-- GSAP 3.15.1 (inlined so the file works offline) -->
   <script>
@@ -267,7 +243,6 @@
       gsap.set(".eyes", { opacity: 0, scale: 1 });
       gsap.set(".glow-orange, .glow-purple", { opacity: 0 });
       gsap.set(".welcome", { opacity: 0, scale: 0.94, filter: "blur(10px)", xPercent: -50, yPercent: -50 });
-      gsap.set(".replay", { opacity: 0, pointerEvents: "none" });
 
       tl = gsap.timeline({ defaults: { ease: "sine.inOut" } });
       tl
@@ -297,18 +272,13 @@
         .to(".welcome", {
           opacity: 1, scale: 1, filter: "blur(0px)",
           duration: 1.6, ease: "sine.out"
-        }, 4.0)
-        .to(".replay", { opacity: 1, duration: 0.6, ease: "sine.out" }, 5.5)
-        .set(".replay", { pointerEvents: "auto" }, 5.5);
+        }, 4.0);
 
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) tl.progress(1);
     } else {
       document.body.classList.add("fallback"); // CDN unreachable: show Welcome
     }
 
-    document.getElementById("replay").addEventListener("click", () => {
-      if (tl) tl.restart();
-    });
 
     // Inspection helper: ?freeze=1500 holds the timeline at that ms.
     const freeze = new URLSearchParams(location.search).get("freeze");
