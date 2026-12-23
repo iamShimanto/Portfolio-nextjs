@@ -1,5 +1,6 @@
 import "./globals.css";
 import ConditionalNavbar from "./components/ConditionalNavbar";
+import LoadingOverlay from "./components/LoadingOverlay";
 import { Toaster } from "react-hot-toast";
 import { Analytics } from "@vercel/analytics/next";
 import { AuthProvider } from "./context/AuthContext";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }) {
       <body>
         <AuthProvider>
           <Toaster position="top-right" reverseOrder={false} />
+          <LoadingOverlay />
           <ConditionalNavbar />
           {children}
           <Analytics />
