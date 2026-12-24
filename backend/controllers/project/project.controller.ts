@@ -52,7 +52,10 @@ export const updateProject: RequestHandler = async (req, res) => {
   const existing = await prisma.project.findUnique({ where: { id } });
   if (!existing) throw new ApiError(404, "Project not found");
 
-  let imageUrl = existing.imageUrl;
+  let imageUrl =
+    typeof req.body.imageUrl === "string" && req.body.imageUrl
+      ? req.body.imageUrl
+      : existing.imageUrl;
   if (req.file) {
     const publicId = existing.imageUrl.split("/").slice(-2).join("/").split(".")[0];
     await destroyFromCloudinary(publicId).catch(() => {});
