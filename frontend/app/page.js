@@ -6,7 +6,7 @@ import AOSWrapper from "./components/aos/AOSWrapper";
 import Features from "./components/home/Features";
 import { serverFetch } from "./lib/serverFetch";
 
-const SITE_URL = "https://shimanto.dev";
+const SITE_URL = "https://shimantosarkar.dev";
 
 async function getProfile() {
   const res = await serverFetch("/v1/profile/get");

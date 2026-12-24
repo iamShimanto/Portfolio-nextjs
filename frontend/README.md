@@ -43,7 +43,7 @@ With a focus on **modern design, clean code,** and **interactive UI/UX**, I buil
 ## 🖼️ Portfolio
 
 🎯 **Visit my full portfolio:**  
-👉 [https://shimanto.dev](https://shimanto.dev)
+👉 [https://shimantosarkar.dev](https://shimantosarkar.dev)
 
 💬 I’d love your feedback — let’s connect and collaborate!
 
@@ -60,7 +60,7 @@ With a focus on **modern design, clean code,** and **interactive UI/UX**, I buil
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/iam-shimanto)  
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/iamShimanto)  
 [![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=flat&logo=facebook&logoColor=white)](https://www.facebook.com/iamshimanto18)  
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=flat&logo=firefox&logoColor=white)](https://shimanto.dev)
+[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=flat&logo=firefox&logoColor=white)](https://shimantosarkar.dev)
 
 ---
 

@@ -6,7 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { AuthProvider } from "./context/AuthContext";
 
 export const metadata = {
-  metadataBase: new URL("https://shimanto.dev"),
+  metadataBase: new URL("https://shimantosarkar.dev"),
   title: {
     default: "Shimanto Sarkar – Full Stack Developer | Portfolio",
     template: "%s | Shimanto Sarkar",
@@ -27,7 +27,7 @@ export const metadata = {
     "shimanto portfolio",
     "shimanto backend developer",
     "website developer bangladesh",
-    "shimanto.dev",
+    "shimantosarkar.dev",
     "shimanto mern stack developer",
     "shimanto web developer",
   ],

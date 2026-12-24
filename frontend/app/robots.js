@@ -7,6 +7,6 @@ export default function robots() {
         disallow: ["/admin", "/admin/"],
       },
     ],
-    sitemap: "https://shimanto.dev/sitemap.xml",
+    sitemap: "https://shimantosarkar.dev/sitemap.xml",
   };
 }

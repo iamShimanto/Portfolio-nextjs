@@ -1,5 +1,5 @@
 module.exports = {
-  siteUrl: "https://shimanto.dev/",
+  siteUrl: "https://shimantosarkar.dev/",
   generateRobotsTxt: true,
   sitemapSize: 7000,
 };

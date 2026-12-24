@@ -51,12 +51,13 @@ export default function Footer({ profile, socials }) {
               </p>
               <p className="text-[18px] text-[#878E99] mb-2">
                 Email:{" "}
-                <a
-                  href={`mailto:${email}`}
-                  className="relative hover:text-brand after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 hover:after:w-full after:h-px after:bg-brand after:transition-all after:duration-300 transition-all duration-300"
-                >
-                  {email}
-                </a>
+                {/* email_off markers stop Cloudflare from rewriting the
+                    mailto into /cdn-cgi/l/email-protection (which 404s) */}
+                <span
+                  dangerouslySetInnerHTML={{
+                    __html: `<!--email_off--><a href="mailto:${email}" class="relative hover:text-brand after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 hover:after:w-full after:h-px after:bg-brand after:transition-all after:duration-300 transition-all duration-300">${email}</a><!--/email_off-->`,
+                  }}
+                />
               </p>
             </address>
 
