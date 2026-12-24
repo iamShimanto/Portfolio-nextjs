@@ -62,12 +62,26 @@ export const login: RequestHandler = async (req, res) => {
     maxAge: 24 * 60 * 60 * 1000, // 1 day
   });
 
+  // Non-httpOnly hint so the frontend knows a session may exist
+  // (avoids probing /auth/me and logging a 401 for logged-out visitors).
+  res.cookie("auth_hint", "1", {
+    httpOnly: false,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: 24 * 60 * 60 * 1000,
+  });
+
   successResponse(res, "Login successful", 200);
 };
 
 export const logout: RequestHandler = async (req, res) => {
   res.clearCookie("accessToken", {
     httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+  });
+  res.clearCookie("auth_hint", {
+    httpOnly: false,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
   });

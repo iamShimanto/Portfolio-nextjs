@@ -20,7 +20,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav aria-label="Main navigation" className="px-11.25 py-4.5 flex items-center justify-between shadow-2xl bg-[#212428] sticky top-0 z-50">
+      <nav aria-label="Main navigation" className="px-5 sm:px-11.25 py-4.5 flex items-center justify-between shadow-2xl bg-[#212428] sticky top-0 z-50">
         <Link href="/" className="flex items-center gap-1.5" aria-label="Shimanto Sarkar — Home">
           <Image
             src="/images/main.webp"
@@ -36,7 +36,7 @@ const Navbar = () => {
         <ul className="lg:flex items-center gap-7.5 lg:gap-5 xl:gap-7.5 uppercase text-base font-medium lg:font-normal xl:font-medium text-primary hidden">
           {NAV_LINKS.map((link) => (
             <li key={link.href} className="hover:text-brand duration-300">
-              <Link href={link.href}>{link.label}</Link>
+              <Link href={link.href} className="inline-block py-2">{link.label}</Link>
             </li>
           ))}
           <li>
@@ -62,6 +62,7 @@ const Navbar = () => {
         {/* Mobile menu */}
         <div className="relative lg:hidden">
           <button
+            className="min-w-11 min-h-11 flex items-center justify-center"
             aria-label="Toggle navigation menu"
             aria-expanded={show}
             onClick={() => setShow(!show)}
@@ -72,7 +73,7 @@ const Navbar = () => {
             <ul className="flex flex-col items-center gap-7.5 uppercase text-base font-medium text-primary absolute right-0 top-15 bg-gray-600 w-60 py-10 rounded-xl z-50">
               {NAV_LINKS.map((link) => (
                 <li key={link.href} className="hover:text-brand duration-300">
-                  <Link href={link.href} onClick={() => setShow(false)}>{link.label}</Link>
+                  <Link href={link.href} onClick={() => setShow(false)} className="inline-block py-2 px-3">{link.label}</Link>
                 </li>
               ))}
               <li>

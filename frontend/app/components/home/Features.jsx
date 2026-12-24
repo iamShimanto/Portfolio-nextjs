@@ -9,7 +9,7 @@ export default function Features({ services }) {
           <p className="text-[14px] font-medium text-(--color-brand) leading-3.5">
             Services &amp; Expertise
           </p>
-          <h2 className="text-[60px] font-bold text-(--color-primary) leading-18 mt-3.75">
+          <h2 className="text-4xl sm:text-[60px] font-bold text-(--color-primary) leading-18 mt-3.75">
             What I Do
           </h2>
         </div>

@@ -10,7 +10,7 @@ export default function Portfolio({ projects }) {
           <p className="text-[14px] font-medium text-(--color-brand) leading-3.5">
             Explore my work and share your feedback
           </p>
-          <h2 className="text-[60px] font-bold text-(--color-primary) leading-18 mt-3.75">
+          <h2 className="text-4xl sm:text-[60px] font-bold text-(--color-primary) leading-18 mt-3.75">
             My Projects
           </h2>
         </div>
@@ -31,6 +31,7 @@ export default function Portfolio({ projects }) {
                   alt={item.title}
                   width={600}
                   height={266}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="w-full h-66.5 rounded-[10px] object-cover transition-transform duration-300 ease-in-out group-hover:scale-[1.09]"
                 />
               </div>
@@ -40,13 +41,14 @@ export default function Portfolio({ projects }) {
                   <h4 className="text-[12px] font-medium text-(--color-brand) tracking-[1px] uppercase">
                     {item.title}
                   </h4>
-                  <LikeButton projectId={item.id} initialLikes={item.likes} />
+                  <LikeButton projectId={item.id} initialLikes={item.likes} title={item.title} />
                 </div>
 
                 {item.liveUrl ? (
-                  <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`View live demo of ${item.title}`}>
+                  <a href={item.liveUrl} target="_blank" rel="noopener noreferrer">
                     <h3 className="text-[23px] font-semibold text-(--color-primary) leading-8.5 transition-colors duration-300 hover:text-(--color-brand)">
                       {item.description}
+                      <span className="sr-only"> — view live demo of {item.title} (opens in new tab)</span>
                       <span className="inline-block ml-1.25 transition-all duration-300 ease-in-out opacity-0 invisible -translate-x-6.25 group-hover:translate-x-0 group-hover:opacity-100 group-hover:visible">
                         <FaArrowRight className="text-[20px] text-(--color-brand) -rotate-45" aria-hidden="true" />
                       </span>

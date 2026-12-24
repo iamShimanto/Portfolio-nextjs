@@ -1,9 +1,12 @@
 import Banner from "./components/home/Banner";
+import dynamic from "next/dynamic";
 import Portfolio from "./components/home/Portfolio";
-import Footer from "./components/Footer";
 import Technology from "./components/home/Technology";
 import AOSWrapper from "./components/aos/AOSWrapper";
-import Features from "./components/home/Features";
+
+// Below-the-fold sections split into separate chunks.
+const Features = dynamic(() => import("./components/home/Features"));
+const Footer = dynamic(() => import("./components/Footer"));
 import { serverFetch } from "./lib/serverFetch";
 
 const SITE_URL = "https://shimantosarkar.dev";

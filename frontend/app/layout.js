@@ -2,7 +2,10 @@ import "./globals.css";
 import ConditionalNavbar from "./components/ConditionalNavbar";
 import LoadingOverlay from "./components/LoadingOverlay";
 import { Toaster } from "react-hot-toast";
-import { Analytics } from "@vercel/analytics/next";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
 import { AuthProvider } from "./context/AuthContext";
 
 export const metadata = {
@@ -59,7 +62,6 @@ export default function RootLayout({ children }) {
           <LoadingOverlay />
           <ConditionalNavbar />
           {children}
-          <Analytics />
         </AuthProvider>
       </body>
     </html>

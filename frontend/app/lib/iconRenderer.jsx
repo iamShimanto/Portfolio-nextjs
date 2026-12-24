@@ -1,16 +1,110 @@
-import * as Fa from "react-icons/fa";
-import * as Fa6 from "react-icons/fa6";
-import * as Si from "react-icons/si";
-import * as Fi from "react-icons/fi";
-import * as Bs from "react-icons/bs";
-import * as Md from "react-icons/md";
-import * as Ai from "react-icons/ai";
+import {
+  FaCloud,
+  FaCode,
+  FaCogs,
+  FaDatabase,
+  FaEnvelope,
+  FaFacebook,
+  FaGithub,
+  FaGlobe,
+  FaInstagram,
+  FaLinkedin,
+  FaMobileAlt,
+  FaPaintBrush,
+  FaPhone,
+  FaRocket,
+  FaSearch,
+  FaServer,
+  FaShieldAlt,
+  FaShoppingCart,
+  FaTelegram,
+  FaTwitter,
+  FaWhatsapp,
+  FaYoutube,
+} from "react-icons/fa";
+import {
+  SiDocker,
+  SiElasticsearch,
+  SiExpress,
+  SiFigma,
+  SiFirebase,
+  SiGit,
+  SiGo,
+  SiGraphql,
+  SiJavascript,
+  SiLaravel,
+  SiLinux,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNginx,
+  SiNodedotjs,
+  SiPhp,
+  SiPostgresql,
+  SiPython,
+  SiReact,
+  SiRedis,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+  SiWordpress,
+} from "react-icons/si";
 
-const allIcons = { ...Fa, ...Fa6, ...Si, ...Fi, ...Bs, ...Md, ...Ai };
+// Explicit icon map — importing whole react-icons packs added ~3MB of JS
+// to every page. Add new icons here when the admin needs one.
+const allIcons = {
+  FaCloud,
+  FaCode,
+  FaCogs,
+  FaDatabase,
+  FaEnvelope,
+  FaFacebook,
+  FaGithub,
+  FaGlobe,
+  FaInstagram,
+  FaLinkedin,
+  FaMobileAlt,
+  FaPaintBrush,
+  FaPhone,
+  FaRocket,
+  FaSearch,
+  FaServer,
+  FaShieldAlt,
+  FaShoppingCart,
+  FaTelegram,
+  FaTwitter,
+  FaWhatsapp,
+  FaYoutube,
+  SiDocker,
+  SiElasticsearch,
+  SiExpress,
+  SiFigma,
+  SiFirebase,
+  SiGit,
+  SiGo,
+  SiGraphql,
+  SiJavascript,
+  SiLaravel,
+  SiLinux,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNginx,
+  SiNodedotjs,
+  SiPhp,
+  SiPostgresql,
+  SiPython,
+  SiReact,
+  SiRedis,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+  SiWordpress,
+};
 
 export function renderIcon(name, className = "") {
   if (!name) return null;
   const Icon = allIcons[name];
   if (!Icon) return <span className="text-xs opacity-50">{name}</span>;
-  return <Icon className={className} />;
+  return <Icon className={className} aria-hidden="true" />;
 }

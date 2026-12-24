@@ -3,6 +3,7 @@ import Link from "next/link";
 import { renderIcon } from "@/app/lib/iconRenderer";
 import { SiDocker, SiPrisma } from "react-icons/si";
 import { FaReact } from "react-icons/fa";
+import RotatingRoles from "./RotatingRoles";
 
 export default function Banner({ profile, socials }) {
   const name = profile?.name ?? "Shimanto Sarkar";
@@ -41,16 +42,7 @@ export default function Banner({ profile, socials }) {
                     <span className="aa text-3xl sm:text-5xl md:text-6xl">
                       a{" "}
                     </span>
-                    <span className="cd-words-wrapper text-3xl tracking-tighter sm:tracking-normal sm:text-5xl md:text-6xl">
-                      {roles.map((role, i) => (
-                        <b
-                          key={i}
-                          className={i === 0 ? "is-visible" : "is-hidden"}
-                        >
-                          {role.endsWith(".") ? role : `${role}.`}
-                        </b>
-                      ))}
-                    </span>
+                    <RotatingRoles roles={roles} />
                   </span>
                 </span>
               </h1>
@@ -100,7 +92,7 @@ export default function Banner({ profile, socials }) {
                         role="listitem"
                       >
                         <SiPrisma
-                          className="text-[24px] text-[#2D3748]"
+                          className="text-[24px] text-[#a0aec0]"
                           aria-hidden="true"
                         />
                       </Link>
@@ -137,7 +129,7 @@ export default function Banner({ profile, socials }) {
 
           <div
             data-aos="zoom-in"
-            className="card rounded-2xl h-120 sm:h-162.5 p-7.5 overflow-hidden"
+            className="card rounded-2xl h-120 sm:h-162.5 p-7.5 overflow-hidden max-w-full"
           >
             <Image
               src={avatarUrl}
@@ -146,13 +138,12 @@ export default function Banner({ profile, socials }) {
               className="scale-110"
               alt={`${name} — ${title}`}
               priority
+              fetchPriority="high"
+              sizes="(max-width: 1280px) 90vw, 500px"
             />
           </div>
         </div>
       </div>
-
-      <script src="/js/jquery-1.12.4.min.js"></script>
-      <script src="/js/text-type.js"></script>
     </section>
   );
 }

@@ -35,8 +35,11 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="flex flex-col sm:flex-row gap-5">
         <div className="flex-1">
-          <p className="uppercase text-xs tracking-wide text-primary font-medium mb-1">Your Name</p>
+          <label htmlFor="contact-name" className="block uppercase text-xs tracking-wide text-primary font-medium mb-1">Your Name</label>
           <input
+            id="contact-name"
+            name="fullName"
+            autoComplete="name"
             type="text"
             value={form.fullName}
             onChange={(e) => setForm((p) => ({ ...p, fullName: e.target.value }))}
@@ -44,9 +47,13 @@ export default function ContactForm() {
           />
         </div>
         <div className="flex-1">
-          <p className="uppercase text-xs tracking-wide text-primary font-medium mb-1">Phone Number</p>
+          <label htmlFor="contact-phone" className="block uppercase text-xs tracking-wide text-primary font-medium mb-1">Phone Number</label>
           <input
-            type="number"
+            id="contact-phone"
+            name="phone"
+            autoComplete="tel"
+            type="tel"
+            inputMode="tel"
             value={form.phone}
             required
             onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
@@ -56,8 +63,11 @@ export default function ContactForm() {
       </div>
 
       <div className="mt-10">
-        <p className="uppercase text-xs tracking-wide text-primary font-medium mb-1">Email</p>
+        <label htmlFor="contact-email" className="block uppercase text-xs tracking-wide text-primary font-medium mb-1">Email</label>
         <input
+          id="contact-email"
+          name="email"
+          autoComplete="email"
           type="email"
           value={form.email}
           required
@@ -67,8 +77,10 @@ export default function ContactForm() {
       </div>
 
       <div className="mt-10">
-        <p className="uppercase text-xs tracking-wide text-primary font-medium mb-1">Your Message</p>
+        <label htmlFor="contact-message" className="block uppercase text-xs tracking-wide text-primary font-medium mb-1">Your Message</label>
         <textarea
+          id="contact-message"
+          name="message"
           required
           value={form.message}
           onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
