@@ -6,8 +6,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { WebGLStage } from "@/components/WebGLStage";
-import { SoundEngine } from "@/lib/audio";
+import dynamic from "next/dynamic";
+import type { SoundEngine } from "@/lib/audio";
+
+// Three.js scene loads in its own chunk after first paint; animation unchanged.
+const WebGLStage = dynamic(
+  () => import("@/components/WebGLStage").then((m) => m.WebGLStage),
+  { ssr: false },
+);
 import {
   education,
   experience,
@@ -96,7 +102,6 @@ export function Portfolio() {
     };
     sync();
     media.addEventListener("change", sync);
-    soundRef.current = new SoundEngine();
     const fallback = window.setTimeout(() => setReady(true), 2400);
     return () => {
       media.removeEventListener("change", sync);
@@ -252,8 +257,12 @@ export function Portfolio() {
   );
 
   async function toggleSounds() {
+    // Audio engine chunk loads only when the visitor enables sounds.
+    if (!soundRef.current) {
+      const { SoundEngine } = await import("@/lib/audio");
+      soundRef.current = new SoundEngine();
+    }
     const engine = soundRef.current;
-    if (!engine) return;
     if (engine.isEnabled) {
       engine.disable();
       setSoundsOn(false);
