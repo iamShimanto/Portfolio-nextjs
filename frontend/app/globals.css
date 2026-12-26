@@ -772,3 +772,13 @@ main {
     transition: none;
   }
 }
+
+/* Scroll smoothness: hero text moves via transform while scrolling; keep it
+   on its own compositor layer so the WebGL canvas repaint cannot jitter it.
+   No visual/motion change. */
+.hero-kicker,
+.hero-name,
+.hero-place,
+.hero-bio {
+  will-change: transform;
+}
