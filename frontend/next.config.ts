@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   experimental: {
     optimizePackageImports: ["three", "gsap"],
+    // Single-page site with ~17 KB of CSS: inlining removes the
+    // render-blocking stylesheet requests Lighthouse flagged.
+    inlineCss: true,
   },
   async headers() {
     return [
